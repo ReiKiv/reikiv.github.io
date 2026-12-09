@@ -3,8 +3,11 @@ import Base from '../../layouts/Base.astro';
 // @ts-ignore — glob imports are an Astro feature
 const modules = import.meta.glob('../../content/projects/*.md', { eager: true });
 
+// NOTE: getStaticPaths is compiled into its OWN prerender chunk by Astro,
+// so it cannot reference the top-level `modules` const — it needs its own glob.
 export function getStaticPaths() {
-  return Object.values(modules).map((m) => ({
+  const paths = import.meta.glob('../../content/projects/*.md', { eager: true });
+  return Object.values(paths).map((m) => ({
     params: { slug: m.frontmatter.slug },
   }));
 }
