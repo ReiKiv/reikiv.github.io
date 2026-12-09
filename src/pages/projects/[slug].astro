@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+// @ts-ignore — glob imports are an Astro feature
+const modules = import.meta.glob('../../content/projects/*.md', { eager: true });
+
+export function getStaticPaths() {
+  return Object.values(modules).map((m) => ({
+    params: { slug: m.frontmatter.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const mod = Object.values(modules).find(
+  (m) => m.frontmatter.slug === slug
+);
+const fm = mod.frontmatter;
+---
+
+<Base title={`${fm.title} — Reikiv`} description={fm.description}>
+  <article class="py-10">
+    <span class="text-xs font-semibold uppercase tracking-wide text-gold-dark">{fm.status}</span>
+    <h1 class="mt-2 font-display text-3xl font-bold text-wood md:text-4xl">{fm.title}</h1>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      {fm.stack.map((tech) => (
+        <span class="rounded-full border border-wood px-2 py-0.5 text-xs text-muted">{tech}</span>
+      ))}
+    </div>
+
+    <div class="mt-8 space-y-6">
+      <div>
+        <h2 class="font-display text-xl text-wood">What it does</h2>
+        <p class="mt-2 text-ink leading-relaxed">{fm.overview}</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl text-wood">Why it matters</h2>
+        <p class="mt-2 text-ink leading-relaxed">{fm.why_it_matters}</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl text-wood">Status</h2>
+        <p class="mt-2 text-ink leading-relaxed">{fm.current_status}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t-2 border-wood pt-4">
+      <a href="/#projects" class="font-semibold text-wood underline hover:text-gold-dark">&larr; All projects</a>
+    </div>
+  </article>
+</Base>

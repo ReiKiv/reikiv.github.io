@@ -1,0 +1,77 @@
+---
+// index.astro — the homepage: hero + automatic project-module grid.
+// Reads every .md file in src/content/projects/ and renders a card per project.
+
+import Base from '../layouts/Base.astro';
+// @ts-ignore — glob imports are an Astro feature
+const modules = import.meta.glob('../content/projects/*.md', { eager: true });
+const projects = Object.values(modules)
+  .map((m) => m.frontmatter)
+  .sort((a, b) => a.order - b.order);
+---
+
+<Base title="Reikiv — AI Solutions Architect in Training">
+  <section class="py-16">
+    <h1 class="font-display text-4xl font-bold text-wood md:text-5xl">
+      Systems architect in training — shipping real things with AI by my side.
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      8+ years in tech, from QA roots to AI-native builds, shaped a philosophy I now build everything on: solid foundations first, evidence over promises. This site is the evidence.
+    </p>
+    <div class="mt-8 flex gap-4">
+      <a href="/#projects" class="rounded-lg bg-wood px-4 py-2 font-semibold text-paper hover:bg-gold-dark">View the work</a>
+      <a href="/method/" class="rounded-lg border-2 border-wood px-4 py-2 font-semibold text-wood hover:border-gold-dark hover:text-gold-dark">How I build &rarr;</a>
+    </div>
+  </section>
+
+  <section id="about" class="py-8">
+    <h2 class="font-display text-2xl text-wood">About</h2>
+    <div class="mt-6 space-y-4 text-ink leading-relaxed">
+      <p>
+        I spent 8+ years in tech the slow, deliberate way — starting in QA, where I learned that trust is earned by what you can prove, not what you can promise. That discipline followed me through service delivery and eventually into AI. The pivot wasn't a leap; it was an expansion. Each role added a layer — testing taught me rigor, delivery taught me ownership, and AI taught me what becomes possible when the two combine.
+      </p>
+      <p>
+        Somewhere in those years, a philosophy took shape: build on solid foundations first, then chase speed. Document every decision. Ship evidence, not vaporware. I practice it through the ICM methodology — developed by Jake Van Clief and David McDermott — which structures my workspace so both humans and AI agents always know where inputs, processes, and outputs live. Every project you'll see here follows that discipline: the real problem, the real decisions, the documented trade-offs. Nothing invented, nothing promised beyond what exists.
+      </p>
+      <p>
+        I don't just use AI tools — I work with AI agents as a team. Together, we develop products designed to help real companies solve real problems. The agents draft, verify, and challenge; I decide, own, and ship. This site itself was built that way, and it's the clearest proof of the working method: a human leading a squad of machines, delivering faster than either could alone.
+      </p>
+      <p>
+        Right now, I'm building toward AI Solutions Architect roles — with a growing suite of modular projects that work standalone today and can compose into something bigger tomorrow. If you're hiring for someone who architects AI systems with a QA veteran's discipline, come have a look at the work.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="font-display text-2xl text-wood">Projects</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+      {projects.map((p) => (
+        <li class="rounded-lg border-2 border-wood bg-card p-6">
+          <span class="text-xs font-semibold uppercase tracking-wide text-gold-dark">{p.status}</span>
+          <h3 class="mt-2 font-display text-xl text-ink">
+            <a href={`/projects/${p.slug}/`} class="hover:text-gold-dark">{p.title}</a>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {p.stack.map((tech) => (
+              <span class="rounded-full border border-wood px-2 py-0.5 text-xs text-muted">{tech}</span>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="contact" class="border-t-2 border-wood">
+    <div class="py-10 text-center">
+      <h2 class="font-display text-2xl text-wood">Get in touch</h2>
+      <p class="mt-2 text-sm text-muted">
+        Questions, opportunities, or just want to talk shop? Drop a line.
+      </p>
+      <a href="mailto:reignerkevin@proton.me" class="mt-4 inline-block rounded-lg bg-wood px-4 py-2 font-semibold text-paper hover:bg-gold-dark">
+        Email me
+      </a>
+      <!-- PLACEHOLDER NOTE: swap the mailto target to a Proton alias (e.g. portfolio@...) once alias capability is unlocked on a paid plan -->
+    </div>
+  </section>
+</Base>

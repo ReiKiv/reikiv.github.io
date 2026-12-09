@@ -1,0 +1,47 @@
+---
+// Base.astro — the shared skeleton every page inherits.
+// Header, footer, and <head> (SEO/meta/font loading) live here once,
+// so no page ever repeats that boilerplate.
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Reikiv — AI Solutions Architect in training. Real projects, real decisions, documented trade-offs." } = Astro.props;
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <header class="border-b-2 border-wood">
+      <nav class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+        <a href="/" class="font-display text-lg text-wood">Reikiv</a>
+        <div class="flex gap-6">
+          <a href="/#projects" class="hover:text-gold-dark">Projects</a>
+          <a href="/method/" class="hover:text-gold-dark">Methodology</a>
+          <a href="/squad/" class="hover:text-gold-dark">Workflow</a>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-4xl px-4 py-8">
+      <slot />
+    </main>
+    <!-- Quiet resume link — by design: footer only, biodata on request -->
+    <footer class="border-t-2 border-wood">
+      <div class="mx-auto max-w-4xl px-4 py-4 text-sm text-muted">
+        <span>Built by hand on Arch Linux, with Lumo.</span>
+        <span class="mx-2">·</span>
+        <a href="/resume/" class="underline hover:text-gold-dark">Interested to hire? Learn more here</a>
+      </div>
+    </footer>
+  </body>
+</html>

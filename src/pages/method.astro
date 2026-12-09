@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="How I Build — Reikiv" description="The working method: solid foundations, documented decisions, verified evidence, AI agents as teammates.">
+  <section class="mx-auto max-w-3xl py-10 text-center">
+    <h1 class="font-display text-3xl font-bold uppercase tracking-wide text-wood md:text-4xl">HOW I BUILD</h1>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-muted">
+      A philosophy earned over 8+ years in tech. Tony Hoare put the choice plainly in his 1980 Turing Award lecture: build so simply that there are obviously no deficiencies, or so complex that there are no obvious deficiencies. Every rule below takes the first path — the harder one. This is the method; the projects are the proof.
+    </p>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-muted">
+      Everything on this page is how the site you're reading was actually built — same rules, same discipline, no exception made for itself. See it applied in the <a class="font-semibold text-wood underline hover:text-gold-dark" href="/projects/">project write-ups</a>, see the <a class="font-semibold text-wood underline hover:text-gold-dark" href="/squad/">workflow</a> — and the agents that enforce it.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-3xl space-y-8 py-4">
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Foundation first — speed is relative</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        Skeleton first, fine-tune later, optimize last. Every component is tested before the next one is built — boring reliability over flashy speed. Once the foundation is set, speed follows naturally: the better we know the process, the faster the work moves. Speed isn't chased; it's earned.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Research and planning before building</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        No code gets written before existing solutions, libraries, and best practices have been checked — and before our tools and resources are confirmed and in place. If something has already been solved well, we adopt it; if we must build, we build from evidence, not assumption. Planning is the first brick of a solid foundation: it's cheaper to fix a plan than to fix a product.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Document every decision</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        Every project keeps a living record of its goals, constraints, decisions, and trade-offs. This site itself is built that way: the reasoning lives in the project workspace, open to inspection. Documentation is what steers the work toward its goal post — without it, projects drift; with it, every session starts from where the last one ended. Evidence over promises.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Verify before claiming</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        Nothing is called done until it's been proven working — builds verified, files read back, tests run. Small verifiable increments beat large unverifiable leaps, and every step ships proof. Those small verifications compound: from the foundation to the last brick, every component is confirmed against our standards — so the whole structure stands on proven ground, not promises.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Clean code as a standard, not a goal</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        Descriptive names, short single-purpose functions, comments that explain why, loud failure over silent errors, no dead code. Standards applied consistently across every project, in every language.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Structured workspace, shared with AI</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        My workspace follows the ICM methodology — developed by Jake Van Clief and David McDermott — so both humans and AI agents always know where inputs, processes, and outputs live. One shared structure means the AI collaborators can pick up any project without re-explaining anything. We chose this method deliberately: a well-structured workspace is cost-effective (agents spend less effort re-discovering context) and ready to deploy (any AI pointed at the structure can operate it, no proprietary tooling required).
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-center font-display text-xl text-wood">Security and privacy by default</h2>
+      <p class="mt-2 text-justify text-ink leading-relaxed">
+        Zero public exposure unless deliberately opened. Private data stays private — on this site that means no trackers, no third-party analytics, no external fonts, and self-hosted assets. Fast and cost-efficient isn't enough: with AI-driven cyber attacks on the rise, every system I build is designed so that security isn't a final pass — it's a constraint from the first line of the plan. Remote access runs through private, zero-trust channels; nothing ships with an open door by default.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <a href="/" class="font-semibold text-wood underline hover:text-gold-dark">&larr; Back to the work</a>
+  </section>
+</Base>

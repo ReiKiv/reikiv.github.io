@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Resume — Reikiv" description="Two lenses on one career: AI Solutions Architect and Service Delivery Manager. Full document available on request.">
+  <section class="py-10">
+    <h1 class="font-display text-3xl font-bold text-wood md:text-4xl">Resume</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      One career, two lenses. Choose the version you need.
+    </p>
+  </section>
+
+  <section class="py-4">
+    <div class="inline-flex rounded-lg border-2 border-wood">
+      <button id="tab-arch" class="variant-tab rounded-l-md bg-wood px-4 py-2 font-semibold text-paper" data-panel="panel-arch">
+        AI Solutions Architect
+      </button>
+      <button id="tab-delivery" class="variant-tab rounded-r-md px-4 py-2 font-semibold text-wood" data-panel="panel-delivery">
+        Service Delivery Manager
+      </button>
+    </div>
+
+    <!-- Variant 1: AI Solutions Architect -->
+    <div id="panel-arch" class="resume-panel mt-6 space-y-10">
+      <div>
+        <h2 class="font-display text-xl text-wood">Summary</h2>
+        <p class="mt-2 text-ink leading-relaxed">
+          IT professional with 8+ years of experience spanning enterprise support, infrastructure administration, and operations leadership — now focused on designing and building AI-powered solutions. Certified across both cloud (AZ-900, AI-900) and the AI engineering stack (Claude Certified Associate — Foundations), with hands-on experience building LLM-integrated applications: API integration, structured output parsing, tool/function calling, and agent workflows. Rare combination of deep enterprise operations background (Active Directory, O365, POS systems, on-prem servers/networks) and modern AI development skills — the perspective needed to ship AI solutions that survive real production environments.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-wood">Competencies</h2>
+        <ul class="mt-2 space-y-2 text-ink leading-relaxed list-disc pl-5">
+          <li><strong>AI engineering:</strong> Claude API (streaming, structured JSON output, tool/function calling), prompt &amp; context engineering, agent vs. workflow design, guardrails &amp; prompt-injection defense, cost-aware model selection</li>
+          <li><strong>Cloud:</strong> Microsoft Azure fundamentals (AZ-900, AI-900): AI services, cognitive search, responsible AI, cost management</li>
+          <li><strong>Infrastructure:</strong> Active Directory, Microsoft 365, on-prem server monitoring &amp; maintenance, network administration (CCNA-trained), CCTV systems</li>
+          <li><strong>Development:</strong> Python (API integration, automation), front-end web (HTML/CSS/JS), Git/GitHub</li>
+          <li><strong>Operations:</strong> ticket triage &amp; incident management, remote support (Citrix, TeamViewer, RDP), POS environments, SLA-driven service delivery</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-wood">Highlights</h2>
+        <ul class="mt-2 space-y-2 text-ink leading-relaxed list-disc pl-5">
+          <li><strong>AI Finance Tracker</strong> — natural-language expense entry parsed by Claude into structured JSON with input-validation guardrails; includes workflow vs. agent architecture comparison and cost analysis per query</li>
+          <li><strong>AI Workout Logger</strong> — Claude tool-calling backend: schema-defined log_workout(exercise, sets, reps, RPE) function invoked from natural speech</li>
+          <li><strong>Secure Homelab</strong> — self-hosted services (NAS, web apps) with zero-trust remote access via Tailscale, hardened external exposure, running on Arch Linux (Wayland/niri)</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-wood">Certifications</h2>
+        <ul class="mt-2 space-y-1 text-ink leading-relaxed list-disc pl-5">
+          <li><strong>Claude Certified Associate, Foundations (CCAO-F)</strong> — Anthropic, 2026 <span class="text-muted">(in pursuit: Claude Certified Developer — Foundations, Dec 2026)</span></li>
+          <li><strong>Microsoft Azure AI Fundamentals (AI-900)</strong> — 2025</li>
+          <li><strong>Microsoft Azure Fundamentals (AZ-900)</strong> — 2025</li>
+          <li><strong>HIPAA Security Training — Business Associate</strong> — 2020</li>
+          <li><strong>IELTS for UKVI General Training: Band 7.5</strong> — 2024</li>
+        </ul>
+      </div>
+
+      <!-- biodata withheld by design: address/email/LinkedIn/experience-history/education live in the full resume document, shared on request -->
+      <p class="rounded-lg border-2 border-dashed border-wood bg-card p-4 text-sm text-muted">
+        Full document — including detailed experience history and education — available on request via the contact page.
+      </p>
+    </div>
+
+    <!-- Variant 2: Service Delivery Manager -->
+    <div id="panel-delivery" class="resume-panel mt-6 hidden space-y-10">
+      <div>
+        <h2 class="font-display text-xl text-wood">Summary</h2>
+        <p class="mt-2 text-ink leading-relaxed">
+          IT professional with over 8 years of progressive experience (since 2018) across enterprise service desk, infrastructure administration, and operations leadership. Proven track record of owning IT service delivery end-to-end: incident triage and escalation for international clients (Virgin Media O2, Dataprise US, Lenovo), Active Directory and O365 administration, on-prem server and network stewardship, and team leadership as both IT Supervisor and Head of Operations. Skilled at translating between business stakeholders and technical teams — ensuring service continuity, compliance, and measurable user satisfaction. Increasingly applying AI-assisted tooling to modernize support workflows.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-wood">Competencies</h2>
+        <ul class="mt-2 space-y-2 text-ink leading-relaxed list-disc pl-5">
+          <li><strong>Service delivery:</strong> incident management &amp; triage · escalation design · SLA adherence · major incident coordination · ITIL-aligned practices</li>
+          <li><strong>Team &amp; stakeholder management:</strong> team leadership (hiring, mentoring, motivation) · vendor &amp; contract management · client relationship management · cross-cultural communication (US, UK, JP clients)</li>
+          <li><strong>Technical administration:</strong> Active Directory · Microsoft 365 · on-prem servers &amp; networks · remote management (Citrix, TeamViewer, RDP) · POS environments · CCTV systems</li>
+          <li><strong>Process improvement:</strong> software modernization projects · workflow optimization · documentation &amp; knowledge base practices</li>
+          <li><strong>Communication:</strong> English fluent (IELTS 7.5) · report preparation for executives and offshore counterparts</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-wood">Highlights</h2>
+        <ul class="mt-2 space-y-2 text-ink leading-relaxed list-disc pl-5">
+          <li>Owned IT service delivery for international clients: Virgin Media O2 (UK), Dataprise (US), and Lenovo — across service desk, infrastructure, and operations roles</li>
+          <li>Led a company IT function solo (servers, networks, telecommunications, procurement, vendor coordination) as IT Supervisor</li>
+          <li>Head of Operations for an international sports-events e-commerce platform: strategy, compliance across multiple jurisdictions, team building, vendor &amp; partner management</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-wood">Certifications</h2>
+        <ul class="mt-2 space-y-1 text-ink leading-relaxed list-disc pl-5">
+          <li><strong>Claude Certified Associate, Foundations (CCAO-F)</strong> — Anthropic, 2026</li>
+          <li><strong>Microsoft Azure AI Fundamentals (AI-900)</strong> — 2025</li>
+          <li><strong>Microsoft Azure Fundamentals (AZ-900)</strong> — 2025</li>
+          <li><strong>HIPAA Security Training — Business Associate</strong> — 2020</li>
+        </ul>
+      </div>
+
+      <!-- biodata withheld by design: address/email/LinkedIn/experience-history/education live in the full resume document, shared on request -->
+      <p class="rounded-lg border-2 border-dashed border-wood bg-card p-4 text-sm text-muted">
+        Full document — including detailed experience history and education — available on request via the contact page.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <a href="/" class="font-semibold text-wood underline hover:text-gold-dark">&larr; Back to the work</a>
+  </section>
+
+  <script>
+    // Variant toggle: swaps the visible panel + highlights the active tab.
+    const tabs = document.querySelectorAll('.variant-tab');
+    const panels = document.querySelectorAll('.resume-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        panels.forEach((p) => p.classList.add('hidden'));
+        tabs.forEach((t) => {
+          t.classList.remove('bg-wood', 'text-paper');
+          t.classList.add('text-wood');
+        });
+        const target = document.getElementById(tab.dataset.panel);
+        target?.classList.remove('hidden');
+        tab.classList.add('bg-wood', 'text-paper');
+        tab.classList.remove('text-wood');
+      });
+    });
+  </script>
+</Base>

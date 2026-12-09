@@ -1,0 +1,24 @@
+/* global.css — Tailwind entry + house design tokens.
+   Tailwind compiles through PostCSS (postcss.config.mjs); this file is imported
+   by Base.astro so tokens + utilities load on every page. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* parchment — page background */
+    --color-paper: #f5eedc;
+    /* ink — primary text (deep brown-black) */
+    --color-ink: #2b2118;
+    /* muted — secondary text (weathered leather) */
+    --color-muted: #7a6a55;
+    /* card — slightly darker parchment for panels */
+    --color-card: #ede2c8;
+    /* wood — headers, borders, headline accents */
+    --color-wood: #6b4a2c;
+    /* gold-dark — status badges/highlights */
+    --color-gold-dark: #8a6a1f;
+  }
+}
